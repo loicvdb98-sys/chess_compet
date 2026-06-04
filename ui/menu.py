@@ -24,7 +24,7 @@ def pause(sec=1):
     time.sleep(sec)
 
 # ============================
-#  MENU STYLÉ
+#  AFFICHAGE
 # ============================
 def print_title(text):
     print(Color.CYAN + "╔" + "═" * 60 + "╗")
@@ -38,42 +38,19 @@ def print_menu(options):
     print("╚" + "═" * 60 + "╝" + Color.RESET)
 
 # ============================
-#  BOUCLE PRINCIPALE
+#  MENU PRINCIPAL
 # ============================
 def main_menu():
-    while True:
-        clear()
-        print_title("CHESS MANAGEMENT SYSTEM")
-        print_menu([
-            "Gestion des joueurs",
-            "Gestion des tournois",
-            "Classements",
-            "Quitter"
-        ])
+    clear()
+    print_title("CHESS MANAGEMENT SYSTEM")
 
-        choix = input(Color.YELLOW + "\nVotre choix : " + Color.RESET)
-        clear()
+    print_menu([
+        "Gestion des joueurs",
+        "Gestion des tournois",
+        "Classements",
+        "Quitter"
+    ])
 
-        if choix == "1":
-            print(Color.GREEN + "→ Menu gestion des joueurs (à implémenter)" + Color.RESET)
-            pause(1)
-
-        elif choix == "2":
-            print(Color.GREEN + "→ Menu gestion des tournois (à implémenter)" + Color.RESET)
-            pause(1)
-
-        elif choix == "3":
-            print(Color.GREEN + "→ Menu classements (à implémenter)" + Color.RESET)
-            pause(1)
-
-        elif choix == "0":
-            print(Color.RED + "Fermeture du programme..." + Color.RESET)
-            pause(1)
-            break
-
-        else:
-            print(Color.RED + "❌ Choix invalide" + Color.RESET)
-            pause(1)
-
-if __name__ == "__main__":
-    main_menu()
+    choix = input(Color.YELLOW + "\nVotre choix : " + Color.RESET)
+    clear()
+    return choix
